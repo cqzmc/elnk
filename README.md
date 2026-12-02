@@ -10,6 +10,16 @@ elnk 把 ESP32 和 7.5 英寸墨水屏变成一台局域网相框。按键唤醒
 
 实机开发使用经典 ESP32、8 MiB Flash 和 800 × 480 黑白红面板。仓库也提供仅网页预览的配置和若干其他面板配置，接线与时序请以实际面板为准。
 
+## 宣传效果图
+
+### 墨水屏显示
+
+![白色墨水屏相框显示山水照片，底部配有寄语和天气](assets/promo/elnk-display.png)
+
+### 浏览器传图
+
+![手机浏览器预览照片并发送到墨水屏相框的示意图](assets/promo/elnk-web-upload.png)
+
 ## 构建与使用
 
 安装 ESP-IDF 5.5.5，克隆本仓库，从 [`firmware/README.md`](firmware/README.md) 选择面板、构建固件、为新板初始化相册或升级现有设备。手机与相框接入同一局域网后即可扫码。地区天气由 [Open-Meteo](https://open-meteo.com/) 提供。
