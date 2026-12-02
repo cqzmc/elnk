@@ -1,4 +1,4 @@
-# elnk 墨水屏相框
+# elnk 电子墨水屏相框
 
 [![Firmware build](https://github.com/cqzmc/elnk/actions/workflows/firmware.yml/badge.svg)](https://github.com/cqzmc/elnk/actions/workflows/firmware.yml)
 
