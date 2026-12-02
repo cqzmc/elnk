@@ -1,0 +1,25 @@
+# Device snapshots, private photos, and local hardware investigation.
+/backups/
+/docs/
+/firmware/tools/stock_waveform.py
+
+# Local Wi-Fi credentials and generated build output.
+/firmware/build/
+/firmware/managed_components/
+/firmware/sdkconfig
+/firmware/sdkconfig.old
+/firmware/sdkconfig.local
+/firmware/sdkconfig.local.*
+!/firmware/sdkconfig.local.example
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.bin
+*.elf
+*.map
+*.log
+__pycache__/
+*.py[cod]
+.venv/

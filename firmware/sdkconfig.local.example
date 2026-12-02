@@ -1,0 +1,6 @@
+# Optional local presets. Copy to sdkconfig.local and fill only on your machine.
+# Keep blank when provisioning with the setup hotspot on a supported panel.
+CONFIG_ELNK_WIFI_SSID=""
+CONFIG_ELNK_WIFI_PASSWORD=""
+CONFIG_ELNK_WIFI_WORK_SSID=""
+CONFIG_ELNK_WIFI_WORK_PASSWORD=""

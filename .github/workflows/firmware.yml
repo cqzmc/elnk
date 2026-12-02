@@ -1,0 +1,32 @@
+name: Firmware build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      matrix:
+        include:
+          - panel: preview
+            defaults: sdkconfig.defaults
+          - panel: stock
+            defaults: sdkconfig.defaults;sdkconfig.stock.defaults
+    name: ESP32 (${{ matrix.panel }})
+    env:
+      ELNK_DEFAULTS: ${{ matrix.defaults }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Build with ESP-IDF 5.5.5
+        run: |
+          docker run --rm --volume "$GITHUB_WORKSPACE:/project" --workdir /project/firmware \
+            espressif/idf:v5.5.5 idf.py -D "SDKCONFIG_DEFAULTS=$ELNK_DEFAULTS" build

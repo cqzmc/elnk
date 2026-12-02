@@ -1,0 +1,81 @@
+menu "elnk 相框"
+
+config ELNK_WIFI_SSID
+    string "家庭 Wi-Fi SSID（留空时尝试原机保存的接入配置）"
+    default ""
+
+config ELNK_WIFI_PASSWORD
+    string "家庭 Wi-Fi 密码"
+    default ""
+
+config ELNK_WIFI_WORK_SSID
+    string "公司 Wi-Fi SSID（可留空）"
+    default ""
+
+config ELNK_WIFI_WORK_PASSWORD
+    string "公司 Wi-Fi 密码"
+    default ""
+
+choice ELNK_PANEL
+    prompt "已根据实物确认的面板"
+    default ELNK_PANEL_PREVIEW
+    help
+        在确认排线型号、接口和 BUSY 极性后才开启实体刷屏。
+
+config ELNK_PANEL_PREVIEW
+    bool "面板未确认，仅启动上传网页和照片预览"
+
+config ELNK_PANEL_STOCK
+    bool "原机 800x480 黑白红全刷（原厂「最新款」配置）"
+
+config ELNK_PANEL_BWR
+    bool "Waveshare 7.5-inch (B) V2/V3，800x480 黑白红"
+
+config ELNK_PANEL_BWRY
+    bool "Waveshare 7.5-inch (H)，800x480 黑白红黄"
+
+config ELNK_PANEL_SPECTRA6
+    bool "Waveshare 7.3-inch (E)，800x480 Spectra 6"
+
+endchoice
+
+config ELNK_WAKE_GPIO
+    int "已确认外部上拉的低电平唤醒键 GPIO（34 或 35）"
+    range 34 35
+    default 34
+
+config ELNK_PANEL_SCK
+    int "屏幕 SPI SCK GPIO"
+    range 0 33
+    default 18
+
+config ELNK_PANEL_MOSI
+    int "屏幕 SPI MOSI GPIO"
+    range 0 33
+    default 23
+
+config ELNK_PANEL_CS
+    int "屏幕 CS GPIO"
+    range 0 33
+    default 5
+
+config ELNK_PANEL_DC
+    int "屏幕 D/C GPIO"
+    range 0 33
+    default 19
+
+config ELNK_PANEL_RESET
+    int "屏幕 RESET GPIO"
+    range 0 33
+    default 16
+
+config ELNK_PANEL_BUSY
+    int "屏幕 BUSY GPIO"
+    range 0 39
+    default 17
+
+config ELNK_WEATHER
+    bool "每日获取重庆主城天气预报（Open-Meteo HTTPS）"
+    default y
+
+endmenu

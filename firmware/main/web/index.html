@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f0e8">
+  <title>elnk 家庭相框</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <div>
+        <p class="brand">elnk</p>
+        <h1>家庭相框</h1>
+      </div>
+      <p id="connection" class="connection" aria-live="polite">正在连接</p>
+    </header>
+    <section class="workspace" aria-label="相框预览与上传">
+      <div class="preview">
+        <canvas id="preview" width="800" height="480" aria-label="墨水屏照片预览"></canvas>
+        <div id="empty"><span class="picture-icon" aria-hidden="true">▧</span>选一张照片查看上屏效果</div>
+      </div>
+      <form id="editor">
+        <label class="upload" for="photo">选择照片</label>
+        <input id="photo" type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif" disabled>
+        <fieldset id="controls" disabled>
+          <div class="fields">
+            <label>色彩
+              <select id="style">
+                <option value="natural">自然照片</option>
+                <option value="mono">纯黑白照片</option>
+                <option value="print">彩色版画</option>
+              </select>
+            </label>
+            <label>构图
+              <select id="fit">
+                <option value="cover">铺满画面</option>
+                <option value="contain">保留整张</option>
+              </select>
+            </label>
+          </div>
+          <div id="crop" class="fields crop" hidden>
+            <label>横向取景<input id="crop-x" type="range" min="0" max="100" value="50"></label>
+            <label>纵向取景<input id="crop-y" type="range" min="0" max="100" value="50"></label>
+          </div>
+          <label class="caption">照片寄语
+            <input id="caption" type="text" maxlength="22" placeholder="平凡日子，值得珍藏">
+          </label>
+          <button id="send" type="submit">显示这张</button>
+        </fieldset>
+        <details class="region">
+          <summary>天气地区 <span id="region-name"></span></summary>
+          <fieldset id="region-controls" disabled>
+            <label for="city-query">查找城市</label>
+            <div class="city-query">
+              <input id="city-query" type="search" maxlength="32" placeholder="城市名">
+              <button id="city-search" type="button">查找</button>
+            </div>
+            <label for="city-results">选择地区</label>
+            <select id="city-results"></select>
+            <button id="save-region" type="button">保存地区</button>
+            <p id="region-status" role="status"></p>
+          </fieldset>
+        </details>
+        <fieldset id="window-actions" disabled aria-label="相框操作">
+          <button type="button" data-window="photo">返回照片</button>
+          <button type="button" data-window="wifi">更换 Wi-Fi</button>
+        </fieldset>
+        <p id="status" class="status" role="status">照片在手机上转换，发到相框的只有屏幕画面。</p>
+      </form>
+    </section>
+  </main>
+</body>
+</html>
